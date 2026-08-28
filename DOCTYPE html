@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เย็นกาย เย็นใจ — คู่มือรับมืออากาศร้อน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600;700;800&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #0D2B36;
+    --navy-deep: #081C24;
+    --navy-card: #0F323F;
+    --amber: #FFA630;
+    --ember: #FF6B35;
+    --mint: #7FDBC4;
+    --paper: #F4EFE4;
+    --line: rgba(244,239,228,0.14);
+    --danger: #E5484D;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--navy-deep);
+    color:var(--paper);
+    font-family:'IBM Plex Sans Thai',sans-serif;
+    font-weight:300;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.disp{font-family:'Anuphan',sans-serif;}
+  .serif{font-family:'Fraunces',serif;}
+  a{color:inherit;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+  @media(prefers-reduced-motion:reduce){*{animation-duration:0.01ms !important;transition-duration:0.01ms !important;}}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(8,28,36,0.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;}
+  .brand{font-family:'Anuphan',sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:.02em;}
+  .brand span{color:var(--amber);}
+  nav ul{list-style:none;display:none;gap:24px;font-size:.88rem;}
+  nav ul a{text-decoration:none;opacity:.75;transition:opacity .2s, color .2s;}
+  nav ul a:hover{opacity:1;color:var(--mint);}
+  @media(min-width:760px){nav ul{display:flex;}}
+
+  /* SUN ARC — signature element */
+  .sunwrap{position:absolute;right:-6%;top:-8%;width:560px;max-width:70vw;opacity:.9;pointer-events:none;}
+  header.hero{position:relative;overflow:hidden;padding:100px 0 90px;
+    background:radial-gradient(circle at 78% 12%, rgba(255,166,48,0.22), transparent 48%),
+               radial-gradient(circle at 12% 90%, rgba(127,219,196,0.12), transparent 50%),
+               var(--navy-deep);}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);font-weight:600;margin-bottom:22px;}
+  .eyebrow::before{content:'';width:22px;height:1px;background:var(--amber);}
+  h1.disp{font-size:clamp(2.3rem,5.4vw,4rem);font-weight:800;line-height:1.16;max-width:12ch;
+    background:linear-gradient(100deg,#FFE9C7 0%, var(--paper) 40%, var(--mint) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;}
+  .hero-sub{margin-top:22px;font-size:1.08rem;max-width:54ch;color:rgba(244,239,228,0.78);}
+  .hero-cta{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{display:inline-block;padding:13px 26px;border-radius:999px;font-size:.94rem;font-weight:500;text-decoration:none;transition:transform .18s ease, box-shadow .18s ease;border:none;cursor:pointer;font-family:inherit;}
+  .btn-solid{background:var(--amber);color:var(--navy-deep);font-weight:600;}
+  .btn-solid:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,166,48,0.28);}
+  .btn-ghost{border:1px solid var(--line);color:var(--paper);background:transparent;}
+  .btn-ghost:hover{border-color:var(--mint);color:var(--mint);}
+  .btn:focus-visible, a:focus-visible, .tab:focus-visible, input:focus-visible{outline:2px solid var(--mint);outline-offset:3px;}
+
+  .sun-strip{margin-top:56px;display:flex;align-items:center;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;}
+  .sun-strip .hr-item{flex:1;text-align:center;font-size:.78rem;color:rgba(244,239,228,0.5);position:relative;}
+  .sun-strip .hr-item b{display:block;font-family:'Anuphan',sans-serif;color:var(--paper);font-size:.92rem;margin-bottom:2px;}
+  .sun-strip .hr-item.peak b{color:var(--ember);}
+
+  section{padding:80px 0;border-top:1px solid var(--line);}
+  .kicker{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);font-weight:600;margin-bottom:12px;}
+  h2.disp{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:700;max-width:22ch;margin-bottom:14px;}
+  .lede{color:rgba(244,239,228,0.72);max-width:62ch;font-size:1rem;margin-bottom:44px;}
+
+  .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;}
+  .why-card{background:rgba(244,239,228,0.04);border:1px solid var(--line);border-radius:16px;padding:26px 22px;transition:border-color .2s, transform .2s;}
+  .why-card:hover{border-color:rgba(255,166,48,0.4);transform:translateY(-3px);}
+  .why-num{font-family:'Anuphan',sans-serif;font-weight:800;font-size:1.6rem;color:var(--ember);margin-bottom:10px;}
+  .why-card h3{font-size:1.02rem;font-weight:600;margin-bottom:8px;}
+  .why-card p{font-size:.9rem;color:rgba(244,239,228,0.65);}
+
+  /* CALCULATOR */
+  .calc{background:linear-gradient(155deg, rgba(255,107,53,0.14), rgba(127,219,196,0.06));border:1px solid var(--line);border-radius:24px;padding:40px clamp(20px,4vw,48px);display:grid;grid-template-columns:1fr;gap:36px;}
+  @media(min-width:760px){.calc{grid-template-columns:1fr 1fr;align-items:center;}}
+  .field{margin-bottom:22px;}
+  .field label{display:flex;justify-content:space-between;font-size:.88rem;color:rgba(244,239,228,0.75);margin-bottom:10px;}
+  .field label b{color:var(--amber);font-weight:600;}
+  input[type=range]{width:100%;height:4px;border-radius:2px;background:var(--line);appearance:none;outline:none;}
+  input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border-radius:50%;background:var(--amber);cursor:pointer;border:3px solid var(--navy-deep);box-shadow:0 0 0 1px var(--amber);}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--amber);cursor:pointer;border:3px solid var(--navy-deep);}
+  .gauge{text-align:center;}
+  .gauge-num{font-family:'Anuphan',sans-serif;font-weight:800;font-size:clamp(3rem,8vw,4.4rem);line-height:1;transition:color .3s ease;}
+  .gauge-label{margin-top:10px;font-size:.95rem;font-weight:600;letter-spacing:.02em;}
+  .gauge-note{margin-top:14px;font-size:.85rem;color:rgba(244,239,228,0.62);max-width:34ch;margin-inline:auto;}
+  .gauge-bar{margin-top:22px;height:8px;border-radius:5px;background:linear-gradient(90deg,#7FDBC4,#FFE9A8,#FFA630,#FF6B35,#C81D25);position:relative;}
+  .gauge-dot{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--navy-deep);border:3px solid var(--paper);transform:translate(-50%,-50%);transition:left .3s ease;}
+
+  /* VULNERABLE GROUPS */
+  .vuln-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;}
+  .vuln-card{background:var(--navy-card);border:1px solid var(--line);border-radius:16px;padding:24px 20px;}
+  .vuln-icon{width:38px;height:38px;border-radius:10px;background:rgba(127,219,196,0.14);display:flex;align-items:center;justify-content:center;margin-bottom:14px;font-size:1.1rem;}
+  .vuln-card h3{font-size:.98rem;font-weight:600;margin-bottom:6px;}
+  .vuln-card p{font-size:.86rem;color:rgba(244,239,228,0.62);}
+
+  /* TIPS TABS */
+  .tabbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px;}
+  .tab{padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:rgba(244,239,228,0.7);font-family:'IBM Plex Sans Thai',sans-serif;font-size:.88rem;cursor:pointer;transition:all .2s ease;}
+  .tab.active{background:var(--mint);border-color:var(--mint);color:var(--navy-deep);font-weight:600;}
+  .tip-panel{display:none;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;}
+  .tip-panel.active{display:grid;}
+  .tip{background:rgba(244,239,228,0.04);border:1px solid var(--line);border-radius:14px;padding:20px;}
+  .tip h4{font-size:.98rem;font-weight:600;margin-bottom:6px;color:var(--amber);}
+  .tip p{font-size:.87rem;color:rgba(244,239,228,0.68);}
+
+  /* HYDRATION */
+  .hydra{display:grid;grid-template-columns:1fr;gap:32px;}
+  @media(min-width:760px){.hydra{grid-template-columns:1.1fr 1fr;}}
+  .urine-scale{display:flex;border-radius:12px;overflow:hidden;border:1px solid var(--line);height:46px;}
+  .urine-scale div{flex:1;}
+  .urine-labels{display:flex;justify-content:space-between;font-size:.76rem;color:rgba(244,239,228,0.55);margin-top:8px;}
+  .water-list{list-style:none;}
+  .water-list li{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);font-size:.92rem;}
+  .water-list li:last-child{border-bottom:none;}
+  .water-list b{color:var(--mint);font-weight:600;}
+
+  /* COMPARISON TABLE */
+  .comp-table{width:100%;border-collapse:collapse;font-size:.9rem;}
+  .comp-table th, .comp-table td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+  .comp-table th{font-family:'Anuphan',sans-serif;font-weight:700;font-size:.88rem;letter-spacing:.02em;}
+  .comp-table th.exhaust{color:var(--amber);}
+  .comp-table th.stroke{color:var(--danger);}
+  .comp-table td.label{color:rgba(244,239,228,0.55);font-size:.82rem;white-space:nowrap;}
+  .stroke-alert{margin-top:24px;background:rgba(229,72,77,0.12);border:1px solid rgba(229,72,77,0.4);border-radius:14px;padding:20px 22px;font-size:.9rem;}
+  .stroke-alert b{color:var(--danger);}
+
+  /* SIGNS quick grid (kept, trimmed) */
+  .signs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:36px;}
+  .sign{border-left:3px solid var(--ember);padding:6px 0 6px 18px;}
+  .sign b{display:block;font-size:.95rem;margin-bottom:4px;}
+  .sign span{font-size:.85rem;color:rgba(244,239,228,0.62);}
+
+  /* MYTHS / FAQ */
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{width:100%;text-align:right;background:none;border:none;color:var(--paper);font-family:'IBM Plex Sans Thai',sans-serif;font-size:1rem;font-weight:500;padding:22px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;text-align:left;}
+  .faq-q .plus{font-size:1.3rem;color:var(--amber);transition:transform .25s ease;flex-shrink:0;margin-left:16px;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+  .faq-item.open .faq-a{max-height:220px;}
+  .faq-a p{padding-bottom:22px;font-size:.9rem;color:rgba(244,239,228,0.65);max-width:66ch;}
+
+  footer{padding:44px 0 60px;text-align:center;color:rgba(244,239,228,0.45);font-size:.82rem;border-top:1px solid var(--line);}
+
+  /* SCIENCE-CLASS SECTION (ม.2) */
+  .edu-badge{display:inline-block;background:rgba(127,219,196,0.14);color:var(--mint);border:1px solid rgba(127,219,196,0.35);border-radius:999px;padding:4px 14px;font-size:.78rem;font-weight:600;letter-spacing:.02em;margin-bottom:18px;}
+  .transfer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-bottom:40px;}
+  .transfer-card{background:var(--navy-card);border:1px solid var(--line);border-radius:16px;padding:24px 22px;position:relative;}
+  .transfer-card .tf-tag{font-family:'Anuphan',sans-serif;font-weight:800;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ember);margin-bottom:10px;display:block;}
+  .transfer-card h3{font-size:1rem;font-weight:600;margin-bottom:8px;}
+  .transfer-card p{font-size:.87rem;color:rgba(244,239,228,0.62);}
+  .exp-box{background:linear-gradient(155deg, rgba(127,219,196,0.1), rgba(255,166,48,0.06));border:1px solid var(--line);border-radius:20px;padding:32px clamp(20px,4vw,40px);margin-bottom:40px;}
+  .exp-box .kicker{margin-bottom:10px;}
+  .exp-steps{list-style:none;counter-reset:exp;margin-top:18px;}
+  .exp-steps li{counter-increment:exp;position:relative;padding:10px 0 10px 40px;font-size:.9rem;color:rgba(244,239,228,0.75);border-bottom:1px solid var(--line);}
+  .exp-steps li:last-child{border-bottom:none;}
+  .exp-steps li::before{content:counter(exp);position:absolute;left:0;top:8px;width:26px;height:26px;border-radius:50%;background:var(--amber);color:var(--navy-deep);font-family:'Anuphan',sans-serif;font-weight:700;font-size:.82rem;display:flex;align-items:center;justify-content:center;}
+  .quiz-box{background:rgba(244,239,228,0.04);border:1px solid var(--line);border-radius:18px;padding:28px clamp(18px,4vw,34px);}
+  .quiz-q{font-size:.96rem;font-weight:500;margin-bottom:16px;}
+  .quiz-opts{display:grid;gap:10px;margin-bottom:18px;}
+  .quiz-opt{text-align:left;background:transparent;border:1px solid var(--line);color:var(--paper);font-family:'IBM Plex Sans Thai',sans-serif;font-size:.88rem;padding:12px 16px;border-radius:12px;cursor:pointer;transition:border-color .2s, background .2s;}
+  .quiz-opt:hover{border-color:var(--mint);}
+  .quiz-opt.correct{background:rgba(127,219,196,0.18);border-color:var(--mint);}
+  .quiz-opt.wrong{background:rgba(229,72,77,0.15);border-color:var(--danger);}
+  .quiz-feedback{font-size:.86rem;color:rgba(244,239,228,0.7);min-height:1.4em;}
+
+  /* QR SECTION */
+  .qr-box{display:flex;flex-wrap:wrap;gap:32px;align-items:center;background:var(--navy-card);border:1px solid var(--line);border-radius:20px;padding:32px clamp(20px,4vw,40px);}
+  .qr-visual{background:var(--paper);border-radius:16px;padding:16px;flex-shrink:0;}
+  .qr-visual img{display:block;width:168px;height:168px;}
+  .qr-copy p{font-size:.88rem;color:rgba(244,239,228,0.65);max-width:46ch;margin-bottom:6px;}
+  .qr-url{font-size:.82rem;color:var(--mint);word-break:break-all;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">เย็น<span>กาย</span>เย็นใจ</div>
+    <ul>
+      <li><a href="#why">ทำไมร้อน</a></li>
+      <li><a href="#calc">เช็กระดับร้อน</a></li>
+      <li><a href="#vuln">กลุ่มเสี่ยง</a></li>
+      <li><a href="#tips">ทางรับมือ</a></li>
+      <li><a href="#hydra">น้ำ &amp; เกลือแร่</a></li>
+      <li><a href="#signs">สัญญาณเตือน</a></li>
+      <li><a href="#faq">ความเข้าใจผิด</a></li>
+      <li><a href="#edu">สำหรับ ม.2</a></li>
+      <li><a href="#qr">คิวอาร์โค้ด</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap" style="position:relative;">
+    <div class="eyebrow">คู่มืออากาศร้อนฉบับใช้จริง</div>
+    <h1 class="disp">รับมืออากาศร้อนอย่างเข้าใจ ก่อนร่างกายจะเตือนคุณ</h1>
+    <p class="hero-sub">รวมความรู้และวิธีลดผลกระทบจากความร้อน ตั้งแต่การปรับพฤติกรรมประจำวัน การดูแลกลุ่มเสี่ยง ไปจนถึงการสังเกตสัญญาณอันตรายจากภาวะร้อนเกิน เข้าใจง่าย ใช้ได้ทันที</p>
+    <div class="hero-cta">
+      <a href="#calc" class="btn btn-solid">ลองคำนวณดัชนีความร้อน</a>
+      <a href="#tips" class="btn btn-ghost">ดูวิธีลดร้อน</a>
+    </div>
+
+    <div class="sun-strip">
+      <div class="hr-item"><b>06:00</b>เริ่มแดด</div>
+      <div class="hr-item"><b>09:00</b>ร้อนขึ้น</div>
+      <div class="hr-item peak"><b>11:00–15:00</b>แดดจัดสุด</div>
+      <div class="hr-item"><b>17:00</b>คลายร้อน</div>
+      <div class="hr-item"><b>19:00</b>อากาศเย็นลง</div>
+    </div>
+  </div>
+</header>
+
+<section id="why">
+  <div class="wrap">
+    <div class="kicker">พื้นฐาน</div>
+    <h2 class="disp">ความร้อนส่งผลกับร่างกายอย่างไร</h2>
+    <p class="lede">เมื่ออุณหภูมิและความชื้นสูงพร้อมกัน ร่างกายจะระบายความร้อนผ่านเหงื่อได้ยากขึ้น ทำให้อุณหภูมิแกนกลางร่างกายสูงขึ้นเรื่อย ๆ</p>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-num">01</div><h3>เหงื่อระเหยไม่ทัน</h3><p>ความชื้นสูงทำให้เหงื่อระเหยช้าลง ร่างกายจึงระบายความร้อนออกได้น้อยกว่าปกติ</p></div>
+      <div class="why-card"><div class="why-num">02</div><h3>หัวใจทำงานหนักขึ้น</h3><p>เลือดถูกสูบฉีดไปที่ผิวหนังมากขึ้นเพื่อระบายความร้อน ทำให้หัวใจเต้นเร็วและทำงานหนักขึ้น</p></div>
+      <div class="why-card"><div class="why-num">03</div><h3>เสียน้ำและเกลือแร่</h3><p>เหงื่อที่ออกมากพาน้ำและเกลือแร่ออกจากร่างกาย หากไม่ชดเชยจะเสี่ยงภาวะขาดน้ำ</p></div>
+      <div class="why-card"><div class="why-num">04</div><h3>สะสมความร้อนในเมือง</h3><p>พื้นผิวคอนกรีตและการจราจรทำให้เมืองร้อนกว่าพื้นที่โล่งได้หลายองศาในช่วงกลางวัน</p></div>
+      <div class="why-card"><div class="why-num">05</div><h3>การนอนแย่ลง</h3><p>อากาศร้อนตอนกลางคืนรบกวนการหลับลึก ทำให้ร่างกายฟื้นตัวจากความร้อนสะสมได้ไม่เต็มที่</p></div>
+      <div class="why-card"><div class="why-num">06</div><h3>สมาธิและอารมณ์แปรปรวน</h3><p>เมื่อร่างกายต้องเร่งระบายความร้อน สมองได้รับเลือดน้อยลงชั่วคราว ส่งผลต่อสมาธิและความหงุดหงิดง่าย</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="calc">
+  <div class="wrap">
+    <div class="kicker">เครื่องมือ</div>
+    <h2 class="disp">ลองประเมินดัชนีความร้อนของคุณ</h2>
+    <p class="lede">ปรับอุณหภูมิและความชื้นให้ใกล้เคียงสภาพอากาศจริง เพื่อดูว่าร่างกายรู้สึก "ร้อนเสมือน" เท่าไร</p>
+
+    <div class="calc">
+      <div>
+        <div class="field">
+          <label>อุณหภูมิอากาศ <b id="tempVal">35°C</b></label>
+          <input type="range" id="tempRange" min="27" max="45" value="35">
+        </div>
+        <div class="field">
+          <label>ความชื้นสัมพัทธ์ <b id="humVal">60%</b></label>
+          <input type="range" id="humRange" min="30" max="100" value="60">
+        </div>
+      </div>
+      <div class="gauge">
+        <div class="gauge-num" id="gaugeNum">41°</div>
+        <div class="gauge-label" id="gaugeLabel">ระวัง</div>
+        <div class="gauge-bar"><div class="gauge-dot" id="gaugeDot" style="left:55%"></div></div>
+        <p class="gauge-note" id="gaugeNote">ควรลดกิจกรรมกลางแจ้ง ดื่มน้ำบ่อยขึ้น และพักในที่ร่มเป็นระยะ</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="vuln">
+  <div class="wrap">
+    <div class="kicker">ใส่ใจเป็นพิเศษ</div>
+    <h2 class="disp">ใครบ้างที่เสี่ยงจากความร้อนมากกว่าคนทั่วไป</h2>
+    <p class="lede">ร่างกายบางกลุ่มปรับตัวกับความร้อนได้ช้ากว่า จึงควรได้รับการดูแลเพิ่มเติมในวันที่อากาศร้อนจัด</p>
+    <div class="vuln-grid">
+      <div class="vuln-card"><div class="vuln-icon">👶</div><h3>เด็กเล็ก</h3><p>ระบบควบคุมอุณหภูมิยังพัฒนาไม่เต็มที่ และอาจสื่อสารความไม่สบายตัวไม่ได้ชัดเจน</p></div>
+      <div class="vuln-card"><div class="vuln-icon">🧓</div><h3>ผู้สูงอายุ</h3><p>ร่างกายรับรู้ความร้อนและกระหายน้ำได้ช้าลงตามวัย เสี่ยงขาดน้ำโดยไม่รู้ตัว</p></div>
+      <div class="vuln-card"><div class="vuln-icon">🏗️</div><h3>ผู้ทำงานกลางแจ้ง</h3><p>สัมผัสแดดต่อเนื่องเป็นเวลานาน ควรมีจุดพักร่มและน้ำดื่มตลอดกะการทำงาน</p></div>
+      <div class="vuln-card"><div class="vuln-icon">💊</div><h3>ผู้มีโรคประจำตัว</h3><p>โรคหัวใจ ความดัน หรือยาบางชนิดอาจส่งผลต่อการควบคุมอุณหภูมิร่างกาย</p></div>
+      <div class="vuln-card"><div class="vuln-icon">🏃</div><h3>นักกีฬา/ผู้ออกกำลังกาย</h3><p>การออกแรงหนักในที่ร้อนเพิ่มความร้อนจากภายในร่างกายซ้อนกับความร้อนภายนอก</p></div>
+      <div class="vuln-card"><div class="vuln-icon">🤰</div><h3>หญิงตั้งครรภ์</h3><p>อัตราการเผาผลาญที่สูงขึ้นทำให้ร่างกายไวต่อความร้อนและขาดน้ำได้ง่ายกว่าปกติ</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="tips">
+  <div class="wrap">
+    <div class="kicker">ลงมือทำ</div>
+    <h2 class="disp">วิธีลดความร้อนตามสถานการณ์</h2>
+    <p class="lede">เลือกหมวดที่ตรงกับช่วงเวลาของคุณ แต่ละข้อทำได้จริงโดยไม่ต้องพึ่งเครื่องปรับอากาศเสมอไป</p>
+
+    <div class="tabbar">
+      <button class="tab active" data-tab="home">ที่บ้าน</button>
+      <button class="tab" data-tab="body">ดูแลร่างกาย</button>
+      <button class="tab" data-tab="out">อยู่นอกบ้าน</button>
+      <button class="tab" data-tab="work">ที่ทำงาน/โรงเรียน</button>
+    </div>
+
+    <div class="tip-panel active" data-panel="home">
+      <div class="tip"><h4>ปิดม่านฝั่งรับแดด</h4><p>ปิดม่านหรือมู่ลี่ด้านที่โดนแดดตั้งแต่เช้า ช่วยลดความร้อนสะสมในบ้านได้มาก</p></div>
+      <div class="tip"><h4>ระบายอากาศตอนเย็น</h4><p>เปิดหน้าต่างรับลมช่วงเช้ามืดหรือค่ำที่อากาศเย็นลง แทนช่วงบ่ายที่ร้อนจัด</p></div>
+      <div class="tip"><h4>ปลูกต้นไม้บังแดด</h4><p>ไม้พุ่มหรือไม้เลื้อยด้านทิศตะวันตกช่วยลดความร้อนเข้าตัวบ้านได้จริง</p></div>
+      <div class="tip"><h4>ลดความร้อนจากเครื่องใช้ไฟฟ้า</h4><p>หลีกเลี่ยงการใช้เตาหรือเครื่องอบในช่วงบ่าย เพราะเพิ่มความร้อนสะสมในบ้าน</p></div>
+    </div>
+
+    <div class="tip-panel" data-panel="body">
+      <div class="tip"><h4>จิบน้ำสม่ำเสมอ</h4><p>ดื่มน้ำทีละน้อยตลอดวันดีกว่าดื่มทีละมากตอนกระหายจัด</p></div>
+      <div class="tip"><h4>สวมผ้าสีอ่อน ระบายอากาศ</h4><p>เนื้อผ้าฝ้ายหลวม ๆ สีอ่อนช่วยสะท้อนแดดและให้ผิวระบายเหงื่อได้ดีขึ้น</p></div>
+      <div class="tip"><h4>เลี่ยงแดดช่วง 11.00–15.00 น.</h4><p>ช่วงนี้แดดแรงที่สุด หากจำเป็นต้องออกแดดควรพักในร่มเป็นระยะ</p></div>
+      <div class="tip"><h4>ประคบเย็นจุดชีพจร</h4><p>ประคบผ้าเย็นที่คอ ข้อมือ หรือขาหนีบ ช่วยลดอุณหภูมิร่างกายได้เร็ว</p></div>
+    </div>
+
+    <div class="tip-panel" data-panel="out">
+      <div class="tip"><h4>พกน้ำติดตัวเสมอ</h4><p>เตรียมน้ำดื่มก่อนออกจากบ้าน โดยเฉพาะถ้าต้องอยู่กลางแจ้งนาน</p></div>
+      <div class="tip"><h4>หาที่ร่มเป็นจุดพัก</h4><p>วางแผนเส้นทางผ่านที่ร่มหรืออาคาร แทนการเดินตากแดดต่อเนื่อง</p></div>
+      <div class="tip"><h4>สวมหมวกปีกกว้าง</h4><p>ช่วยลดความร้อนที่ศีรษะและป้องกันแดดเข้าตาโดยตรง</p></div>
+      <div class="tip"><h4>สังเกตอาการตัวเอง</h4><p>หากเริ่มมึนหัวหรือใจสั่น ให้หยุดพักทันทีในที่ร่มและดื่มน้ำ</p></div>
+    </div>
+
+    <div class="tip-panel" data-panel="work">
+      <div class="tip"><h4>จัดตารางงานหนักเลี่ยงช่วงแดดจัด</h4><p>ย้ายงานที่ต้องออกแรงมากไปเป็นช่วงเช้าตรู่หรือเย็น หากทำได้</p></div>
+      <div class="tip"><h4>มีจุดพักร่มที่เข้าถึงง่าย</h4><p>กำหนดจุดพักที่มีร่มเงาหรือพัดลมให้พนักงาน/นักเรียนแวะพักได้บ่อย</p></div>
+      <div class="tip"><h4>สลับคนทำงานเป็นกะสั้น</h4><p>สำหรับงานกลางแจ้ง การสลับคนทำงานทุก 20–30 นาทีช่วยลดการสะสมความร้อนในร่างกาย</p></div>
+      <div class="tip"><h4>เฝ้าสังเกตเพื่อนร่วมงาน</h4><p>คอยสังเกตอาการของคนรอบตัว เพราะบางครั้งผู้ที่เริ่มเพลียแดดอาจไม่รู้ตัวเอง</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="hydra">
+  <div class="wrap">
+    <div class="kicker">ชดเชยสิ่งที่เสียไป</div>
+    <h2 class="disp">น้ำและเกลือแร่ ตัวช่วยหลักในวันอากาศร้อน</h2>
+    <p class="lede">สีของปัสสาวะเป็นตัวบอกภาวะขาดน้ำที่สังเกตได้ง่ายที่สุดด้วยตัวเอง</p>
+    <div class="hydra">
+      <div>
+        <div class="urine-scale">
+          <div style="background:#FDF6DC;"></div>
+          <div style="background:#FBEDAF;"></div>
+          <div style="background:#F5D97A;"></div>
+          <div style="background:#E8B54A;"></div>
+          <div style="background:#C98A2E;"></div>
+          <div style="background:#8C5A1E;"></div>
+        </div>
+        <div class="urine-labels"><span>ปกติดี</span><span>เริ่มควรดื่มน้ำ</span><span>ขาดน้ำชัดเจน</span></div>
+        <p style="margin-top:20px;font-size:.88rem;color:rgba(244,239,228,0.62);max-width:44ch;">สีเหลืองอ่อนใสคือระดับน้ำในร่างกายปกติ ยิ่งสีเข้มขึ้นยิ่งบ่งบอกว่าร่างกายขาดน้ำมากขึ้น ควรจิบน้ำเพิ่มทันทีที่สังเกตเห็นสีเข้มขึ้น</p>
+      </div>
+      <div>
+        <ul class="water-list">
+          <li><span>วันอากาศปกติ</span><b>~2 ลิตร/วัน</b></li>
+          <li><span>วันอากาศร้อนจัด/เหงื่อออกมาก</span><b>2.5–3.5 ลิตร/วัน</b></li>
+          <li><span>ทำงานกลางแจ้งต่อเนื่อง</span><b>จิบทุก 15–20 นาที</b></li>
+          <li><span>เหงื่อออกมากผิดปกติ</span><b>เสริมเครื่องดื่มเกลือแร่</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="signs">
+  <div class="wrap">
+    <div class="kicker">ข้อควรระวัง</div>
+    <h2 class="disp">เพลียแดด กับ ฮีทสโตรก ต่างกันอย่างไร</h2>
+    <p class="lede">ทั้งสองภาวะเกิดจากความร้อนสะสม แต่ความรุนแรงต่างกันมาก การแยกให้ออกช่วยให้ช่วยเหลือได้ทันเวลา</p>
+
+    <table class="comp-table">
+      <thead>
+        <tr><th></th><th class="exhaust">เพลียแดด (Heat Exhaustion)</th><th class="stroke">ฮีทสโตรก (Heat Stroke)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="label">ผิวหนัง</td><td>เหงื่อออกมาก ผิวเย็นชื้น</td><td>ผิวร้อนแห้ง เหงื่อหยุดออก</td></tr>
+        <tr><td class="label">อาการ</td><td>อ่อนเพลีย เวียนหัว คลื่นไส้ ปวดศีรษะ</td><td>สับสน พูดจาสับสน ชัก หรือหมดสติ</td></tr>
+        <tr><td class="label">อุณหภูมิร่างกาย</td><td>สูงขึ้นเล็กน้อย มักไม่เกิน 40°C</td><td>สูงมาก มักเกิน 40°C</td></tr>
+        <tr><td class="label">สิ่งที่ควรทำ</td><td>พักในที่ร่ม/แอร์ ดื่มน้ำ คลายเสื้อผ้า</td><td>โทรแจ้งฉุกเฉินทันที ลดอุณหภูมิร่างกายระหว่างรอ</td></tr>
+      </tbody>
+    </table>
+
+    <div class="stroke-alert"><b>ฮีทสโตรกคือภาวะฉุกเฉินทางการแพทย์</b> — หากพบผู้มีอาการสับสน ชัก หรือหมดสติร่วมกับตัวร้อนจัด ให้โทร 1669 ทันที ระหว่างรอให้ย้ายผู้ป่วยเข้าที่ร่ม ถอดเสื้อผ้าส่วนเกิน และใช้ผ้าเย็นหรือน้ำเย็นประคบตามตัวเพื่อลดอุณหภูมิ</div>
+
+    <div class="signs">
+      <div class="sign"><b>ตะคริวจากความร้อน</b><span>ปวดเกร็งกล้ามเนื้อ มักเกิดหลังออกแรงในที่ร้อน</span></div>
+      <div class="sign"><b>เพลียแดด</b><span>เหงื่อออกมาก อ่อนเพลีย เวียนหัว คลื่นไส้</span></div>
+      <div class="sign"><b>ผิวแห้งผิดปกติ</b><span>เหงื่อหยุดออกทั้งที่ยังร้อนจัด เป็นสัญญาณรุนแรง</span></div>
+      <div class="sign"><b>สับสน มึนงง</b><span>พูดไม่ปะติดปะต่อหรือหมดสติ ต้องรีบขอความช่วยเหลือ</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="kicker">เคลียร์ให้ชัด</div>
+    <h2 class="disp">ความเข้าใจผิดที่พบบ่อยเรื่องอากาศร้อน</h2>
+    <p class="lede">คลิกเพื่อดูคำอธิบาย</p>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">ดื่มน้ำเย็นจัดช่วยลดร้อนได้เร็วกว่าน้ำธรรมดา จริงไหม<span class="plus">+</span></button>
+        <div class="faq-a"><p>น้ำเย็นจัดอาจทำให้รู้สึกสดชื่นเร็วกว่า แต่ร่างกายดูดซึมน้ำอุณหภูมิห้องหรือน้ำเย็นเล็กน้อยได้ดีพอกัน สิ่งที่สำคัญกว่าคือดื่มให้สม่ำเสมอตลอดวัน</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">เครื่องดื่มที่มีคาเฟอีนช่วยแก้กระหายได้เหมือนน้ำเปล่า<span class="plus">+</span></button>
+        <div class="faq-a"><p>คาเฟอีนมีฤทธิ์ขับปัสสาวะเล็กน้อย จึงไม่ควรใช้เป็นแหล่งน้ำหลักในวันที่อากาศร้อนจัด ควรดื่มน้ำเปล่าเป็นหลักแล้วเสริมเครื่องดื่มอื่นได้ตามชอบ</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">คนผิวคล้ำหรือฟิตร่างกายดีจะไม่เสี่ยงฮีทสโตรก<span class="plus">+</span></button>
+        <div class="faq-a"><p>ฮีทสโตรกเกิดได้กับทุกคนหากสัมผัสความร้อนนานเกินขีดจำกัดของร่างกาย ความฟิตช่วยให้ทนได้นานขึ้น แต่ไม่ได้ป้องกันได้ทั้งหมด</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">อยู่ในที่ร่มก็ปลอดภัยจากความร้อนเสมอ<span class="plus">+</span></button>
+        <div class="faq-a"><p>หากพื้นที่ร่มนั้นอากาศถ่ายเทไม่ดีและความชื้นสูง ร่างกายก็ยังระบายความร้อนได้ยาก โดยเฉพาะห้องปิดที่ไม่มีลมผ่านในวันที่ร้อนจัด</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="edu">
+  <div class="wrap">
+    <span class="edu-badge">เนื้อหาเสริมการเรียนรู้</span>
+    <div class="kicker">สำหรับนักเรียนชั้นมัธยมศึกษาปีที่ 2</div>
+    <h2 class="disp">ทำไมวิชาวิทยาศาสตร์ถึงพูดถึง "ความร้อน"</h2>
+    <p class="lede">เรื่องความร้อนที่เราคุยกันมาทั้งหมด จริง ๆ แล้วอธิบายได้ด้วยหลักวิทยาศาสตร์ง่าย ๆ ที่นักเรียน ม.2 เคยเรียนเรื่องพลังงานความร้อนมาแล้ว ลองมาทบทวนและเชื่อมโยงกับชีวิตจริงกันดู</p>
+
+    <div class="transfer-grid">
+      <div class="transfer-card">
+        <span class="tf-tag">การนำความร้อน</span>
+        <h3>Conduction</h3>
+        <p>ความร้อนถ่ายเทผ่านการสัมผัสโดยตรง เช่น เดินเท้าเปล่าบนพื้นซีเมนต์ตอนเที่ยงแล้วรู้สึกร้อนที่ฝ่าเท้าทันที</p>
+      </div>
+      <div class="transfer-card">
+        <span class="tf-tag">การพาความร้อน</span>
+        <h3>Convection</h3>
+        <p>ความร้อนเคลื่อนที่ไปกับการไหลของอากาศหรือของเหลว เช่น ลมร้อนที่พัดผ่านตัวเราในวันที่อากาศนิ่งและร้อนจัด</p>
+      </div>
+      <div class="transfer-card">
+        <span class="tf-tag">การแผ่รังสีความร้อน</span>
+        <h3>Radiation</h3>
+        <p>พลังงานความร้อนจากดวงอาทิตย์เดินทางผ่านอากาศมาถึงผิวโลกได้โดยไม่ต้องอาศัยตัวกลาง ทำให้เรารู้สึกร้อนแม้ไม่ได้สัมผัสอะไร</p>
+      </div>
+      <div class="transfer-card">
+        <span class="tf-tag">การเปลี่ยนสถานะ</span>
+        <h3>Evaporation</h3>
+        <p>เหงื่อที่ระเหยจากผิวหนังจะดึงพลังงานความร้อนออกจากร่างกายไปด้วย นี่คือกลไกหลักที่ร่างกายใช้ระบายความร้อน</p>
+      </div>
+    </div>
+
+    <div class="exp-box">
+      <div class="kicker">ลองทำเอง</div>
+      <h3 class="disp" style="font-size:1.25rem;margin-bottom:6px;">การทดลองง่าย ๆ ในห้องเรียนหรือที่บ้าน</h3>
+      <p style="font-size:.9rem;color:rgba(244,239,228,0.65);">สังเกตหลักการระเหยที่ช่วยลดอุณหภูมิ ด้วยอุปกรณ์ใกล้ตัว</p>
+      <ol class="exp-steps">
+        <li>เตรียมเทอร์โมมิเตอร์ 2 อัน ผ้าก๊อซชุบน้ำ 1 ผืน และพัดลมตั้งโต๊ะ</li>
+        <li>วัดอุณหภูมิเทอร์โมมิเตอร์อันที่ 1 แบบเปล่า ๆ แล้วจดค่าไว้</li>
+        <li>หุ้มปลายเทอร์โมมิเตอร์อันที่ 2 ด้วยผ้าก๊อซชุบน้ำหมาด ๆ</li>
+        <li>เปิดพัดลมเป่าเทอร์โมมิเตอร์ทั้งสองอันพร้อมกันเป็นเวลา 2–3 นาที</li>
+        <li>เปรียบเทียบค่าที่อ่านได้ แล้วอภิปรายว่าทำไมอันที่หุ้มผ้าเปียกจึงอ่านค่าต่ำกว่า</li>
+      </ol>
+    </div>
+
+    <div class="quiz-box">
+      <div class="kicker" style="margin-bottom:16px;">ทดสอบความเข้าใจ</div>
+
+      <div class="quiz-question" style="margin-bottom:28px;">
+        <p class="quiz-q">1. ข้อใดอธิบาย "กลไกหลัก" ที่ร่างกายมนุษย์ใช้ระบายความร้อนเมื่ออากาศร้อนได้ถูกต้องที่สุด</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" data-correct="false">ก. การนำความร้อนผ่านการสัมผัสพื้นเย็น</button>
+          <button class="quiz-opt" data-correct="false">ข. การแผ่รังสีความร้อนออกจากร่างกายเพียงอย่างเดียว</button>
+          <button class="quiz-opt" data-correct="true">ค. การระเหยของเหงื่อที่ดึงพลังงานความร้อนออกจากผิวหนัง</button>
+          <button class="quiz-opt" data-correct="false">ง. การพาความร้อนจากเลือดไปสู่กระดูก</button>
+        </div>
+        <p class="quiz-feedback"></p>
+      </div>
+
+      <div class="quiz-question" style="margin-bottom:28px;">
+        <p class="quiz-q">2. เมื่อเดินเท้าเปล่าบนพื้นซีเมนต์ตอนเที่ยงแล้วรู้สึกร้อนที่ฝ่าเท้าทันที เป็นการถ่ายเทความร้อนแบบใด</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" data-correct="true">ก. การนำความร้อน (Conduction)</button>
+          <button class="quiz-opt" data-correct="false">ข. การพาความร้อน (Convection)</button>
+          <button class="quiz-opt" data-correct="false">ค. การแผ่รังสีความร้อน (Radiation)</button>
+          <button class="quiz-opt" data-correct="false">ง. การระเหย (Evaporation)</button>
+        </div>
+        <p class="quiz-feedback"></p>
+      </div>
+
+      <div class="quiz-question">
+        <p class="quiz-q">3. เพราะเหตุใดวันที่อากาศ "ร้อนและชื้น" มาก จึงรู้สึกร้อนกว่าวันที่ "ร้อนแต่แห้ง" ที่อุณหภูมิเท่ากัน</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" data-correct="false">ก. เพราะความชื้นดูดออกซิเจนในอากาศไป</button>
+          <button class="quiz-opt" data-correct="true">ข. เพราะความชื้นสูงทำให้เหงื่อระเหยได้ช้าลง ร่างกายจึงระบายความร้อนได้น้อยลง</button>
+          <button class="quiz-opt" data-correct="false">ค. เพราะความชื้นทำให้แสงแดดแรงขึ้น</button>
+          <button class="quiz-opt" data-correct="false">ง. เพราะความชื้นทำให้ลมพัดแรงขึ้น</button>
+        </div>
+        <p class="quiz-feedback"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="qr">
+  <div class="wrap">
+    <div class="kicker">แชร์ต่อได้ง่าย</div>
+    <h2 class="disp">สแกนเพื่อเปิดเว็บไซต์นี้</h2>
+    <p class="lede">ใช้คิวอาร์โค้ดนี้ติดบอร์ดในห้องเรียน แจกในเอกสารประกอบการสอน หรือแชร์ในกลุ่มไลน์ผู้ปกครองได้ทันที</p>
+    <div class="qr-box">
+      <div class="qr-visual">
+        <img id="qrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data=https%3A%2F%2Fexample.com%2Fheat-guide" alt="คิวอาร์โค้ดลิงก์ไปยังเว็บไซต์เย็นกายเย็นใจ">
+      </div>
+      <div class="qr-copy">
+        <p>คิวอาร์โค้ดนี้ชี้ไปยังลิงก์ตัวอย่างชั่วคราว เนื่องจากไฟล์นี้ยังไม่ถูกอัปโหลดขึ้นเว็บจริง</p>
+        <p>เมื่อคุณอัปโหลดหน้านี้ขึ้นโฮสติ้ง (เช่น GitHub Pages หรือ Netlify) แล้ว ส่งลิงก์จริงมาให้ได้เลย จะสร้างคิวอาร์โค้ดที่ใช้งานได้จริงให้ใหม่</p>
+        <p class="qr-url">ลิงก์ตัวอย่างปัจจุบัน: https://example.com/heat-guide</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  เนื้อหาเพื่อการให้ความรู้ทั่วไป ไม่ทดแทนคำแนะนำทางการแพทย์ — หากมีอาการรุนแรงหรือไม่แน่ใจ โทร 1669
+</footer>
+
+<script>
+  // Heat index calculator (Rothfusz regression, °C via °F conversion)
+  const tempRange = document.getElementById('tempRange');
+  const humRange = document.getElementById('humRange');
+  const tempVal = document.getElementById('tempVal');
+  const humVal = document.getElementById('humVal');
+  const gaugeNum = document.getElementById('gaugeNum');
+  const gaugeLabel = document.getElementById('gaugeLabel');
+  const gaugeNote = document.getElementById('gaugeNote');
+  const gaugeDot = document.getElementById('gaugeDot');
+
+  function heatIndexC(tC, rh){
+    const tF = tC * 9/5 + 32;
+    let hi = -42.379 + 2.04901523*tF + 10.14333127*rh
+      - 0.22475541*tF*rh - 0.00683783*tF*tF - 0.05481717*rh*rh
+      + 0.00122874*tF*tF*rh + 0.00085282*tF*rh*rh - 0.00000199*tF*tF*rh*rh;
+    return (hi - 32) * 5/9;
+  }
+
+  function update(){
+    const t = parseFloat(tempRange.value);
+    const h = parseFloat(humRange.value);
+    tempVal.textContent = t.toFixed(0) + '°C';
+    humVal.textContent = h.toFixed(0) + '%';
+
+    const hi = heatIndexC(t, h);
+    gaugeNum.textContent = Math.round(hi) + '°';
+
+    let label, note, color, pos;
+    if(hi < 32){ label='สบาย'; note='สภาพอากาศทั่วไป ยังทำกิจกรรมกลางแจ้งได้ตามปกติ'; color='#7FDBC4'; pos=10; }
+    else if(hi < 41){ label='เริ่มร้อน'; note='เริ่มรู้สึกอ่อนล้าได้หากอยู่กลางแดดนาน ควรดื่มน้ำเป็นระยะ'; color='#FFE9A8'; pos=35; }
+    else if(hi < 54){ label='ระวัง'; note='ควรลดกิจกรรมกลางแจ้ง ดื่มน้ำบ่อยขึ้น และพักในที่ร่มเป็นระยะ'; color='#FFA630'; pos=62; }
+    else { label='อันตราย'; note='เสี่ยงเพลียแดดสูง ควรหลีกเลี่ยงกิจกรรมกลางแจ้งโดยเด็ดขาด'; color='#FF6B35'; pos=88; }
+
+    gaugeLabel.textContent = label;
+    gaugeLabel.style.color = color;
+    gaugeNum.style.color = color;
+    gaugeNote.textContent = note;
+    gaugeDot.style.left = pos + '%';
+  }
+
+  tempRange.addEventListener('input', update);
+  humRange.addEventListener('input', update);
+  update();
+
+  // Tabs
+  document.querySelectorAll('.tab').forEach(tab=>{
+    tab.addEventListener('click', ()=>{
+      document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+      document.querySelectorAll('.tip-panel').forEach(p=>p.classList.remove('active'));
+      tab.classList.add('active');
+      document.querySelector(`.tip-panel[data-panel="${tab.dataset.tab}"]`).classList.add('active');
+    });
+  });
+
+  // Mini quiz (ม.2) — handles multiple independent questions
+  document.querySelectorAll('.quiz-question').forEach(q=>{
+    const opts = q.querySelectorAll('.quiz-opt');
+    const feedback = q.querySelector('.quiz-feedback');
+    let answered = false;
+    opts.forEach(opt=>{
+      opt.addEventListener('click', ()=>{
+        if(answered) return;
+        answered = true;
+        const isCorrect = opt.dataset.correct === 'true';
+        opt.classList.add(isCorrect ? 'correct' : 'wrong');
+        if(isCorrect){
+          feedback.textContent = 'ถูกต้อง!';
+        } else {
+          opts.forEach(o=>{ if(o.dataset.correct==='true') o.classList.add('correct'); });
+          feedback.textContent = 'ยังไม่ถูก ลองดูคำตอบที่ถูกต้องที่ไฮไลต์ไว้';
+        }
+      });
+    });
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item=>{
+    item.querySelector('.faq-q').addEventListener('click', ()=>{
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+      if(!wasOpen) item.classList.add('open');
+    });
+  });
+</script>
+
+</body>
+</html>
