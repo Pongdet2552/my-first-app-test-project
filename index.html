@@ -212,14 +212,6 @@
   .faq-item.open .faq-a{max-height:220px;}
   .faq-a p{padding:0 4px 22px;font-size:.9rem;color:var(--ink-soft);max-width:66ch;}
 
-  /* ── QR ───────────────────────────────────────────────── */
-  .qr-box{display:flex;flex-wrap:wrap;gap:0;border:2px solid var(--ink);}
-  .qr-visual{background:var(--ink);padding:20px;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
-  .qr-visual img{display:block;width:168px;height:168px;filter:invert(1);}
-  .qr-copy{padding:26px clamp(18px,4vw,32px);flex:1;min-width:240px;}
-  .qr-copy p{font-size:.88rem;color:var(--ink-soft);max-width:46ch;margin-bottom:8px;}
-  .qr-url{font-family:'Chakra Petch',sans-serif;font-size:.8rem;color:var(--warning);word-break:break-all;}
-
   footer{padding:40px 0 60px;text-align:center;color:var(--ink-faint);font-size:.8rem;border-top:2px solid var(--ink);}
 </style>
 </head>
@@ -237,7 +229,6 @@
       <li><a href="#signs">สัญญาณเตือน</a></li>
       <li><a href="#faq">ความเข้าใจผิด</a></li>
       <li><a href="#edu">สำหรับ ม.2</a></li>
-      <li><a href="#qr">คิวอาร์โค้ด</a></li>
     </ul>
   </div>
 </nav>
@@ -514,24 +505,6 @@
           <button class="qopt" data-correct="false">ง. เพราะความชื้นทำให้ลมพัดแรงขึ้น</button>
         </div>
         <p class="quiz-feedback"></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="qr">
-  <div class="wrap">
-    <div class="kicker">แชร์ต่อได้ง่าย</div>
-    <h2 class="disp">สแกนเพื่อเปิดเว็บไซต์นี้</h2>
-    <p class="lede">ใช้คิวอาร์โค้ดนี้ติดบอร์ดในห้องเรียน แจกในเอกสารประกอบการสอน หรือแชร์ในกลุ่มไลน์ผู้ปกครองได้ทันที</p>
-    <div class="qr-box">
-      <div class="qr-visual">
-        <img id="qrImg" src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" alt="คิวอาร์โค้ดลิงก์ไปยังเว็บไซต์ให้ความรู้ลดความร้อน">
-      </div>
-      <div class="qr-copy">
-        <p>คิวอาร์โค้ดนี้ชี้ไปยังลิงก์ตัวอย่างชั่วคราว เนื่องจากไฟล์นี้ยังไม่ถูกอัปโหลดขึ้นเว็บจริง</p>
-        <p>เมื่อคุณอัปโหลดหน้านี้ขึ้นโฮสติ้ง (เช่น GitHub Pages หรือ Netlify) แล้ว ส่งลิงก์จริงมาให้ได้เลย จะสร้างคิวอาร์โค้ดที่ใช้งานได้จริงให้ใหม่</p>
-        <p class="qr-url">ลิงก์ตัวอย่างปัจจุบัน: https://pongdet2552.github.io/my-first-app-test-project/</p>
       </div>
     </div>
   </div>
